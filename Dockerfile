@@ -51,6 +51,11 @@ RUN curl -sSLf \
 
 VOLUME ["/repo"]
 
+# Arch puts perl's script dirs on PATH via /etc/profile.d/perl-bin.sh, which a
+# non-login container shell never sources. Without them, no-chroot builds that
+# call tools like pod2man (e.g. ffmpeg's man pages) fail with "command not found".
+ENV PATH="${PATH}:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl"
+
 USER builder
 WORKDIR /home/builder
 
